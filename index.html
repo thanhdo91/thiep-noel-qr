@@ -472,8 +472,9 @@
         function resize(){
           W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
           var n = Math.min(170, Math.floor(W * H / 11000));
+          snow.base = n;
           snow.flakes = [];
-          for (var i=0;i<n;i++) snow.flakes.push({
+          for (var i=0;i<n + 150;i++) snow.flakes.push({
             x: Math.random()*W, y: Math.random()*H,
             r: .8 + Math.random()*2.4, s: .35 + Math.random()*1.1,
             drift: Math.random()*Math.PI*2, ds: .004 + Math.random()*.012,
@@ -483,15 +484,17 @@
         window.addEventListener("resize", resize); resize();
         (function loop(){
           ctx.clearRect(0,0,W,H);
-          var boost = snow.heavy ? 2.1 : 1;
+          var boost = snow.heavy ? 1.9 : 1;
+          var count = snow.heavy ? snow.flakes.length : (snow.base || snow.flakes.length);
+          var rScale = snow.heavy ? 1.35 : 1;
           ctx.fillStyle = "#fff";
-          for (var i=0;i<snow.flakes.length;i++){
+          for (var i=0;i<count;i++){
             var f = snow.flakes[i];
             f.y += f.s * boost; f.drift += f.ds; f.x += Math.sin(f.drift) * .55;
             if (f.y > H + 6){ f.y = -6; f.x = Math.random()*W; }
             if (f.x > W + 6) f.x = -6; if (f.x < -6) f.x = W + 6;
             ctx.globalAlpha = f.o;
-            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r * rScale, 0, Math.PI*2); ctx.fill();
           }
           ctx.globalAlpha = 1;
           requestAnimationFrame(loop);
@@ -799,8 +802,6 @@
       }
 
       $("closePreview").addEventListener("click", function(){
-        stopMusic();
-        $("musicBtn").classList.remove("show");
         $("recipientMode").classList.remove("on");
         $("createMode").style.display = "";
         $("closePreview").classList.remove("show");
@@ -1054,6 +1055,13 @@
       });
 
       /* ================= Boot ================= */
+      /* Christmas music from the moment the app opens: browsers only allow
+         sound after a first touch/click, so also arm a one-time starter. */
+      $("musicBtn").classList.add("show");
+      startMusic();
+      ["pointerdown", "touchstart", "keydown"].forEach(function(ev){
+        window.addEventListener(ev, function(){ startMusic(); }, { once: true });
+      });
       var recipient = parseRecipient();
       if (recipient) startRecipient(recipient, false);
     </script>
