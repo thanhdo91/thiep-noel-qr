@@ -390,11 +390,17 @@
   <path d="M107 112 q11 -5 22 0 l-2 62 -3 0 0 -8 -4 8 -4 -8 0 8 -3 0 -2 -30z" fill="url(#furG)"/>
   <path d="M104 200 q4 8 7 1 q3 9 7 1 q3 9 7 1 q3 9 7 1 q3 8 6 0 l1 16 q1 12 -12 12 l-18 0 q-13 0 -12 -12z" fill="url(#furG)"/>
   <!-- beard back -->
-  <ellipse cx="118" cy="112" rx="57" ry="56" fill="url(#beardG)"/>
+  <ellipse cx="118" cy="114" rx="61" ry="58" fill="url(#beardG)"/>
+  <circle cx="62" cy="106" r="13" fill="#ffffff"/><circle cx="58" cy="126" r="12.5" fill="#eef5fd"/>
+  <circle cx="63" cy="146" r="12.5" fill="#ffffff"/><circle cx="174" cy="106" r="13" fill="#ffffff"/>
+  <circle cx="178" cy="126" r="12.5" fill="#eef5fd"/><circle cx="173" cy="146" r="12.5" fill="#ffffff"/>
   <circle cx="72" cy="140" r="13" fill="#eef5fd"/><circle cx="86" cy="156" r="13" fill="#ffffff"/>
   <circle cx="104" cy="164" r="13" fill="#eef5fd"/><circle cx="122" cy="165" r="13" fill="#ffffff"/>
   <circle cx="140" cy="160" r="13" fill="#eef5fd"/><circle cx="156" cy="148" r="12" fill="#ffffff"/>
+  <circle cx="92" cy="171" r="11.5" fill="#ffffff"/><circle cx="113" cy="176" r="11.5" fill="#eef5fd"/>
+  <circle cx="134" cy="172" r="11.5" fill="#ffffff"/>
   <path d="M84 118 q4 22 -2 38 M100 128 q3 18 0 32 M136 128 q-3 18 0 32 M152 118 q-4 22 2 38" stroke="#bcd4ee" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".8"/>
+  <path d="M74 106 q7 26 3 46 M162 106 q-7 26 -3 46 M92 140 q2 14 -1 27 M144 140 q-2 14 1 27" stroke="#c8dcf2" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/>
   <!-- face -->
   <ellipse cx="118" cy="72" rx="37" ry="31" fill="url(#faceG)"/>
   <ellipse cx="89" cy="86" rx="9.5" ry="6" fill="#ff9e9e" opacity=".55"/>
@@ -404,10 +410,15 @@
   <circle cx="118" cy="82" r="9" fill="#ffc49b"/>
   <circle cx="114.5" cy="78.5" r="3.2" fill="#ffffff" opacity=".75"/>
   <!-- mouth + mustache -->
-  <ellipse cx="118" cy="102" rx="11.5" ry="8.5" fill="#7c2430"/>
-  <ellipse cx="118" cy="106" rx="6.5" ry="3.6" fill="#ff9090"/>
-  <path d="M118 93 C104 84 86 86 79 97 C92 101 108 100 118 96 Z" fill="#ffffff"/>
-  <path d="M118 93 C132 84 150 86 157 97 C144 101 128 100 118 96 Z" fill="#f4f9ff"/>
+  <ellipse cx="118" cy="103" rx="18" ry="14.5" fill="#ffdcae"/>
+  <clipPath id="mouthClip"><ellipse cx="118" cy="104" rx="13.5" ry="10.5"/></clipPath>
+  <g clip-path="url(#mouthClip)">
+    <ellipse cx="118" cy="104" rx="13.5" ry="10.5" fill="#7c2430"/>
+    <rect x="103" y="93" width="30" height="7.5" rx="3" fill="#ffffff"/>
+    <ellipse cx="118" cy="110.5" rx="7.5" ry="4.2" fill="#ff9090"/>
+  </g>
+  <path d="M118 95 C102 83 80 85 72 100 C88 105 108 103 118 99 Z" fill="#ffffff"/>
+  <path d="M118 95 C134 83 156 85 164 100 C148 105 128 103 118 99 Z" fill="#f4f9ff"/>
   <path d="M84 100 q-4 14 2 24 M152 100 q4 14 -2 24" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round"/>
   <!-- hat -->
   <path d="M76 40 Q80 6 122 3 Q166 1 176 26 L184 22 Q188 34 178 40 Q150 28 118 28 Q86 28 76 40 Z" fill="url(#coatG)"/>
