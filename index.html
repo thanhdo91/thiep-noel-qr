@@ -626,10 +626,10 @@
         while (music.nextTime < music.ctx.currentTime + .3){
           var item = MELODY[music.idx];
           var dur = item[1] * BEAT;
-          musicNote(N[item[0]], music.nextTime, dur, .5);
+          musicNote(N[item[0]], music.nextTime, dur, .62);
           if (music.barPos % 8 === 0){
             var bass = (Math.floor(music.barPos / 8) % 2 === 0) ? N.C3 : N.G3;
-            musicNote(bass, music.nextTime, BEAT * 6, .15);
+            musicNote(bass, music.nextTime, BEAT * 6, .22);
           }
           music.barPos += item[1];
           music.nextTime += dur;
@@ -645,7 +645,7 @@
             if (!AC) return;
             music.ctx = new AC();
             music.master = music.ctx.createGain();
-            music.master.gain.value = .55;
+            music.master.gain.value = .9;
             music.master.connect(music.ctx.destination);
           }
           if (music.ctx.state === "suspended") music.ctx.resume();
