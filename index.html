@@ -132,7 +132,7 @@
 
       /* Step 1 — book-style card */
       .book-wrap{display:flex;flex-direction:column;align-items:center;width:100%}
-      .book{position:relative;width:min(86vw,360px);aspect-ratio:3/4.3;perspective:1400px;margin-top:22px}
+      .book{position:relative;width:min(88vw,380px);aspect-ratio:3/4.75;perspective:1400px;margin-top:22px}
       .page{
         position:absolute;inset:0;border-radius:10px 18px 18px 10px;padding:24px 20px 20px 28px;overflow-y:auto;scrollbar-width:none;
         background:linear-gradient(165deg,#b30f27,#8f0f22 60%,#7a0c1d);
@@ -161,7 +161,12 @@
       .cover-back{background:linear-gradient(160deg,#8f0f22,#660714);transform:rotateY(180deg);box-shadow:inset 0 0 0 3px rgba(255,200,87,.45)}
       .moon2{width:72%;aspect-ratio:1;border-radius:50%;overflow:hidden;margin-top:6px;box-shadow:0 0 0 5px rgba(255,200,87,.9),0 0 44px rgba(255,220,130,.5)}
       .moon2 svg{width:100%;height:100%;display:block}
-      .cover-photo2{position:relative;width:88%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;margin-top:4px;box-shadow:0 0 0 4px rgba(255,200,87,.9),0 16px 36px rgba(0,0,0,.5);display:block;background:#8f0a1d}
+      .cover-photo2{position:relative;width:97%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;margin-top:0;box-shadow:0 0 0 4px rgba(255,200,87,.9),0 16px 36px rgba(0,0,0,.5);display:block;background:#8f0a1d}
+      .cover-banner{display:flex;align-items:center;width:100%;margin-bottom:12px;filter:drop-shadow(0 5px 9px rgba(0,0,0,.4))}
+      .cb-main{flex:1;text-align:center;font-family:"Dancing Script",cursive;font-weight:700;font-size:clamp(20px,5.8vw,24px);line-height:1.25;color:#7a0c1d;background:linear-gradient(180deg,#ffedb5,#ffc857 70%,#f5b93f);padding:5px 2px 7px;border-radius:4px;letter-spacing:.4px;white-space:nowrap}
+      .cb-tail{flex:none;width:17px;height:28px;background:linear-gradient(180deg,#e0a92e,#b57f14)}
+      .cb-tail.l{clip-path:polygon(100% 6%,0 0,30% 50%,0 100%,100% 94%);transform:rotate(5deg) translateY(3px)}
+      .cb-tail.r{clip-path:polygon(0 6%,100% 0,70% 50%,100% 100%,0 94%);transform:rotate(-5deg) translateY(3px)}
       .cp2-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
       .cp2-sleigh{position:absolute;left:31.31%;top:12.5%;width:54.88%;display:block;will-change:transform,opacity;animation:sleighRise 9s linear infinite}
       @keyframes sleighRise{0%{transform:translate(-58%,46%) scale(.86);opacity:0}9%{opacity:1}88%{opacity:1}100%{transform:translate(34%,-38%) scale(1.02);opacity:0}}
@@ -299,6 +304,7 @@
             </div>
             <button class="cover" id="openCardBtn" type="button" aria-label="Chạm để mở thiệp">
               <span class="cover-face cover-front">
+                <span class="cover-banner" aria-hidden="true"><span class="cb-tail l"></span><span class="cb-main">🎄 Giáng Sinh An Lành 🎄</span><span class="cb-tail r"></span></span>
                 <span class="cover-photo2">
                   <img class="cp2-bg" src="cover2.jpg" alt="Thiệp Giáng sinh: Ông già Noel bay qua mặt trăng"/>
                   <img class="cp2-sleigh" src="sleigh2.webp" alt="" aria-hidden="true"/>
