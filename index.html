@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Thiệp Noel QR — Tạo thiệp Giáng Sinh kèm mã QR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+      :root{
+        --red-900:#5f0a16; --red-800:#7a0c1d; --red-700:#a4133c; --red-main:#b3001b; --red-bright:#d90429;
+        --gold:#ffc857; --gold-soft:#f4d58d; --green-900:#0b3d2e; --green-700:#14532d; --green-500:#2d6a4f;
+        --cream:#fff8ec; --paper:#fffdf7; --ink:#3d0c14; --muted:#7c5a52;
+        --card-shadow:0 24px 60px rgba(0,0,0,.45);
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0}
+      body{
+        font-family:"Be Vietnam Pro",system-ui,sans-serif;
+        color:var(--cream);
+        background:
+          radial-gradient(1100px 600px at 85% -10%, rgba(255,200,87,.16), transparent 60%),
+          radial-gradient(900px 700px at -10% 110%, rgba(45,106,79,.35), transparent 55%),
+          linear-gradient(165deg,#8f0f22 0%, #6d0a18 45%, #4a060f 100%);
+        min-height:100dvh;
+        overflow-x:hidden;
+      }
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{font-family:inherit}
+      button{min-height:48px}
+      #snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+      .wrap{max-width:560px;margin:0 auto;padding:18px 16px 56px;position:relative;z-index:2}
+      .script{font-family:"Great Vibes",cursive}
+      .script-vi{font-family:"Dancing Script",cursive}
+
+      /* ---------- Garland ---------- */
+      .garland{display:block;width:100%;height:auto}
+      .garland-wrap{margin:-6px -4px 0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+
+      /* ---------- CREATE MODE ---------- */
+      .hero{text-align:center;padding:6px 6px 4px}
+      .hero h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(52px,14vw,76px);line-height:1.05;margin:10px 0 2px;color:#fff;text-shadow:0 3px 0 rgba(122,12,29,.9),0 10px 28px rgba(0,0,0,.5)}
+      .hero h1 .gold{color:var(--gold)}
+      .hero p{margin:6px auto 0;max-width:420px;font-size:15px;line-height:1.6;color:#ffe9d6}
+      .hero .santa-row{font-size:34px;letter-spacing:10px;margin-top:8px}
+      .panel{
+        background:var(--paper);color:var(--ink);border-radius:22px;padding:22px 18px 20px;margin-top:20px;
+        box-shadow:var(--card-shadow);border:3px solid var(--gold-soft);position:relative;overflow:hidden;
+      }
+      .panel::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:repeating-linear-gradient(45deg,var(--red-main) 0 16px,#fff 16px 32px,var(--green-500) 32px 48px,#fff 48px 64px)}
+      .panel h2{margin:10px 0 4px;font-size:20px;font-weight:800;color:var(--red-800)}
+      .panel .sub{margin:0 0 16px;font-size:13.5px;color:var(--muted);line-height:1.55}
+      label{display:block;font-size:13px;font-weight:700;color:var(--red-800);margin:14px 0 6px}
+      label:first-of-type{margin-top:0}
+      input[type="text"],textarea{
+        width:100%;border:2px solid #ecc9a8;border-radius:14px;background:#fff;padding:12px 14px;font-size:15px;color:var(--ink);
+        outline:none;transition:border-color .15s, box-shadow .15s;line-height:1.55;
+      }
+      textarea{resize:vertical;min-height:110px}
+      textarea.small{min-height:120px;font-size:14px}
+      input[type="text"]:focus,textarea:focus{border-color:var(--red-main);box-shadow:0 0 0 4px rgba(179,0,27,.12)}
+      .hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;border-radius:999px;
+        padding:13px 22px;font-size:15.5px;font-weight:800;min-height:52px;transition:transform .12s, box-shadow .12s, background .15s;
+        text-decoration:none;-webkit-tap-highlight-color:transparent;
+      }
+      .btn:active{transform:scale(.97)}
+      .btn-red{background:linear-gradient(180deg,var(--red-bright),var(--red-main));color:#fff;box-shadow:0 10px 22px rgba(179,0,27,.4)}
+      .btn-green{background:linear-gradient(180deg,#2f9e63,#1d7a45);color:#fff;box-shadow:0 10px 22px rgba(20,83,45,.4)}
+      .btn-gold{background:linear-gradient(180deg,#ffd97a,var(--gold));color:#5f0a16;box-shadow:0 10px 22px rgba(255,200,87,.35)}
+      .btn-ghost{background:#fff;color:var(--red-800);border:2px solid var(--red-main);box-shadow:none}
+      .btn-block{width:100%;margin-top:14px}
+      .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+      .btn-row .btn{flex:1 1 150px}
+      .link-box{display:none;margin-top:16px;background:#fff4e0;border:2px dashed var(--gold);border-radius:14px;padding:12px}
+      .link-box.show{display:block}
+      .link-box .lbl{font-size:12px;font-weight:800;color:var(--red-800);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+      .link-text{font-size:12.5px;word-break:break-all;line-height:1.55;color:#6b3410;max-height:86px;overflow:auto}
+      .qr-area{display:none;margin-top:18px;text-align:center}
+      .qr-area.show{display:block}
+      .qr-area canvas{width:min(100%,380px);height:auto;border-radius:16px;box-shadow:0 16px 36px rgba(95,10,22,.35);border:3px solid #fff}
+      .steps-how{display:grid;grid-template-columns:1fr;gap:10px;margin-top:20px}
+      .how{background:rgba(255,248,236,.1);border:1.5px solid rgba(255,200,87,.4);border-radius:16px;padding:13px 15px;font-size:13.5px;line-height:1.6;color:#ffeeda}
+      .how b{color:var(--gold)}
+      footer{text-align:center;font-size:12.5px;color:rgba(255,233,214,.75);margin-top:26px;line-height:1.7}
+
+      /* ---------- RECIPIENT MODE ---------- */
+      #recipientMode{display:none;min-height:100dvh;position:relative;z-index:2}
+      #recipientMode.on{display:block}
+      .step{display:none;min-height:100dvh;flex-direction:column;align-items:center;padding:0 16px 40px;position:relative}
+      .step.active{display:flex}
+      .close-preview{
+        position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:90;background:rgba(0,0,0,.45);color:#fff;border:1.5px solid rgba(255,255,255,.6);
+        border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px;display:none;backdrop-filter:blur(4px);
+      }
+      .close-preview.show{display:block}
+
+      /* Step 1 — closed card */
+      .moon-scene{position:relative;width:min(78vw,320px);aspect-ratio:1;margin-top:26px;perspective:900px}
+      .card3d{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.6,.05,.3,1),opacity .8s ease .25s}
+      .moon-scene.opening .card3d{transform:rotateY(-72deg) translateX(-30px) scale(.94);opacity:0}
+      .flap{
+        position:absolute;left:4%;right:4%;top:-4%;height:34%;z-index:3;transform-origin:top center;
+        background:linear-gradient(180deg,#d90429,#8f0f22);clip-path:polygon(0 0,100% 0,50% 100%);
+        border-radius:0 0 50% 50%/0 0 18px 18px;transition:transform .9s cubic-bezier(.5,0,.3,1);backface-visibility:hidden;
+        box-shadow:0 8px 18px rgba(0,0,0,.3);
+      }
+      .moon-scene.opening .flap{transform:rotateX(178deg)}
+      .moon{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 38% 32%,#ffffff,#ffeec9 78%,#f7d774);
+        box-shadow:0 0 0 6px rgba(255,200,87,.85),0 0 60px rgba(255,220,130,.55),0 24px 50px rgba(0,0,0,.45)}
+      .moon svg{position:absolute;inset:0;width:100%;height:100%}
+      .sleigh{animation:fly 7s ease-in-out infinite}
+      @keyframes fly{0%,100%{transform:translate(-6px,4px)}50%{transform:translate(10px,-6px)}}
+      .tap-card{cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;background:none;border:none;color:inherit;padding:0;width:100%;display:flex;flex-direction:column;align-items:center;min-height:0}
+      .big-script{font-family:"Great Vibes",cursive;font-size:clamp(54px,15vw,84px);line-height:1.1;margin:26px 0 0;color:#fff;text-shadow:0 3px 0 rgba(95,10,22,.85),0 12px 30px rgba(0,0,0,.55);text-align:center}
+      .big-script .gold{color:var(--gold)}
+      .to-line{font-family:"Dancing Script",cursive;font-size:clamp(24px,6.5vw,32px);color:#ffe9a8;margin-top:8px;text-align:center}
+      .tap-hint{margin-top:30px;font-size:16.5px;font-weight:700;color:#fff;background:rgba(0,0,0,.28);border:1.5px solid rgba(255,200,87,.75);
+        padding:13px 26px;border-radius:999px;animation:pulse 1.6s ease-in-out infinite;backdrop-filter:blur(3px)}
+      @keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,200,87,.5)}50%{transform:scale(1.06);box-shadow:0 0 0 14px rgba(255,200,87,0)}}
+
+      /* Step 2 — letter */
+      .letter{
+        width:min(100%,480px);margin-top:22px;border-radius:20px;padding:30px 24px 26px;position:relative;
+        background:linear-gradient(170deg,#c1122e,#8f0f22 60%,#75091a);border:3px solid var(--gold);
+        box-shadow:var(--card-shadow);animation:letterIn .8s cubic-bezier(.2,.9,.3,1.2) both;
+      }
+      @keyframes letterIn{from{transform:translateY(60px) scale(.92);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+      .letter::before{content:"";position:absolute;inset:9px;border:1.5px dashed rgba(255,200,87,.65);border-radius:13px;pointer-events:none}
+      .letter h2{margin:0 0 4px;text-align:center;font-size:23px;font-weight:800;color:#fff}
+      .letter .greet{font-family:"Dancing Script",cursive;font-size:27px;color:var(--gold);text-align:center;margin:8px 0 2px}
+      .letter-body{font-size:16.5px;line-height:1.85;color:#fff6e8;white-space:pre-wrap;word-break:break-word;min-height:170px;margin-top:12px}
+      .cursor{display:inline-block;width:2.5px;height:1.05em;background:var(--gold);vertical-align:-0.15em;margin-left:1px;animation:blink .8s steps(1) infinite}
+      @keyframes blink{50%{opacity:0}}
+      .sign{font-family:"Dancing Script",cursive;font-size:25px;color:#ffd9d9;text-align:right;margin-top:14px;display:none}
+      .sign.show{display:block}
+      .letter .btn{margin-top:20px}
+      #skipBtn{display:none}
+      #finaleBtn{display:none}
+
+      /* Step 3 — finale */
+      #step3{padding:0;overflow:hidden}
+      .finale-stage{position:absolute;inset:0;perspective:950px;overflow:hidden;touch-action:none;cursor:grab}
+      .finale-stage:active{cursor:grabbing}
+      .phrase-field{position:absolute;inset:-6%;transform-style:preserve-3d;will-change:transform}
+      .phrase{position:absolute;top:0;white-space:nowrap;animation-name:fall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+      .phrase span{display:inline-block;font-family:"Dancing Script",cursive;font-weight:700;color:#fff;text-shadow:0 2px 10px rgba(95,10,22,.65),0 0 22px rgba(255,255,255,.25);animation:sway 3.6s ease-in-out infinite alternate}
+      @keyframes fall{from{transform:translateY(-16vh)}to{transform:translateY(116vh)}}
+      @keyframes sway{from{margin-left:-9px}to{margin-left:9px}}
+      .finale-chars{position:absolute;left:0;right:0;bottom:2.5%;display:flex;justify-content:space-between;align-items:flex-end;padding:0 4vw;pointer-events:none;z-index:5}
+      .finale-chars .ch{font-size:clamp(84px,24vw,150px);line-height:1;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));animation:bob 3.2s ease-in-out infinite}
+      .finale-chars .ch:last-child{animation-delay:-1.6s}
+      @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+      .finale-top{position:relative;z-index:6;width:100%;padding:0 10px}
+      .finale-title{position:absolute;top:11%;left:0;right:0;text-align:center;z-index:4;pointer-events:none;padding:0 14px}
+      .finale-title .t1{font-family:"Great Vibes",cursive;font-size:clamp(44px,12vw,68px);color:#fff;text-shadow:0 3px 0 rgba(95,10,22,.85),0 10px 26px rgba(0,0,0,.5)}
+      .finale-title .t2{font-family:"Dancing Script",cursive;font-size:clamp(20px,5.6vw,27px);color:var(--gold);margin-top:2px}
+      .drag-hint{position:absolute;bottom:calc(150px + 4vw);left:0;right:0;text-align:center;z-index:6;font-size:12.5px;color:rgba(255,255,255,.85);pointer-events:none;animation:pulse 2.2s ease-in-out infinite}
+
+      .toast{
+        position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,80px);z-index:120;
+        background:#1d0a0e;color:#ffeeda;border:1.5px solid var(--gold);border-radius:999px;padding:12px 22px;font-size:14px;font-weight:700;
+        opacity:0;transition:all .35s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;box-shadow:0 14px 30px rgba(0,0,0,.5);max-width:92vw;text-align:center;
+      }
+      .toast.show{transform:translate(-50%,0);opacity:1}
+      @media (prefers-reduced-motion:reduce){
+        .sleigh,.tap-hint,.finale-chars .ch,.phrase span{animation:none!important}
+        .phrase{animation-duration:40s!important}
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="snowCanvas" aria-hidden="true"></canvas>
+    <button class="close-preview" id="closePreview" type="button">✕ Đóng xem thử</button>
+
+    <!-- ================= CREATE MODE ================= -->
+    <main id="createMode">
+      <div class="wrap">
+        <div class="garland-wrap" id="garlandCreate"></div>
+        <div class="hero">
+          <h1>Merry <span class="gold">Christmas</span></h1>
+          <p>Tạo thiệp Giáng Sinh điện tử: viết lời chúc, nhận <b>link thiệp</b> và <b>ảnh thiệp có mã QR hình trái tim</b> để gửi qua Messenger / Zalo. Người nhận chạm vào thiệp, xem thư mở ra và màn mưa chữ chúc mừng.</p>
+          <div class="santa-row" aria-hidden="true">🎅 🎄 ⛄</div>
+        </div>
+
+        <section class="panel" aria-label="Tạo thiệp Noel">
+          <h2>✍️ Viết thiệp của bạn</h2>
+          <p class="sub">Điền thông tin bên dưới rồi bấm <b>Tạo link thiệp</b>. Mọi nội dung được gói gọn trong link — không cần tài khoản, không lưu lên máy chủ.</p>
+
+          <label for="fTo">Tên người nhận</label>
+          <input type="text" id="fTo" placeholder="Ví dụ: Bé yêu, Em, Bạn Lan…" autocomplete="off" />
+
+          <label for="fFrom">Tên người gửi</label>
+          <input type="text" id="fFrom" placeholder="Ví dụ: Anh, Chị, Ông già Noel…" autocomplete="off" />
+
+          <label for="fMsg">Lời chúc trong thư</label>
+          <textarea id="fMsg"></textarea>
+
+          <label for="fPhrases">Các câu chúc bay ở màn cuối <span style="font-weight:500;color:var(--muted)">(mỗi câu một dòng)</span></label>
+          <textarea id="fPhrases" class="small"></textarea>
+          <p class="hint">Những câu này sẽ rơi như tuyết chữ ở màn cuối của thiệp. Cứ để sẵn hoặc sửa theo ý bạn.</p>
+
+          <button class="btn btn-red btn-block" id="makeLinkBtn" type="button">🔗 Tạo link thiệp</button>
+
+          <div class="link-box" id="linkBox">
+            <div class="lbl">Link thiệp của bạn</div>
+            <div class="link-text" id="linkText"></div>
+            <div class="btn-row" style="margin-top:10px">
+              <button class="btn btn-gold" id="copyBtn" type="button">📋 Sao chép link</button>
+              <button class="btn btn-ghost" id="openLinkBtn" type="button">👀 Mở link thiệp</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-green btn-block" id="makeQrBtn" type="button" style="flex:1 1 200px">💌 Tạo ảnh thiệp QR</button>
+            <button class="btn btn-ghost btn-block" id="previewBtn" type="button" style="flex:1 1 150px">▶ Xem thử thiệp</button>
+          </div>
+
+          <div class="qr-area" id="qrArea">
+            <canvas id="cardCanvas" width="900" height="1300"></canvas>
+            <button class="btn btn-red btn-block" id="downloadBtn" type="button">⬇ Tải ảnh thiệp xuống</button>
+            <p class="hint" style="text-align:center">Gửi ảnh này cho người nhận — họ chỉ cần quét mã QR trong trái tim là mở được thiệp.</p>
+          </div>
+        </section>
+
+        <div class="steps-how">
+          <div class="how"><b>Bước 1 —</b> Viết tên người nhận, người gửi và lời chúc.</div>
+          <div class="how"><b>Bước 2 —</b> Bấm “Tạo ảnh thiệp QR” để có tấm ảnh thiệp đỏ với mã QR trong trái tim.</div>
+          <div class="how"><b>Bước 3 —</b> Gửi ảnh (hoặc link) qua Messenger / Zalo. Người nhận quét QR → chạm mở thiệp → đọc thư → xem màn mưa chữ 🎄</div>
+        </div>
+
+        <footer>Chúc bạn một mùa Giáng Sinh an lành và ấm áp ❤️<br/>Thiệp được tạo ngay trên trình duyệt của bạn.</footer>
+      </div>
+    </main>
+
+    <!-- ================= RECIPIENT MODE ================= -->
+    <main id="recipientMode">
+      <!-- STEP 1 -->
+      <section class="step" id="step1">
+        <div style="width:100%" id="garlandStep1"></div>
+        <button class="tap-card" id="openCardBtn" type="button" aria-label="Chạm để mở thiệp">
+          <div class="moon-scene" id="moonScene">
+            <div class="card3d">
+              <div class="moon" aria-hidden="true">
+                <svg viewBox="0 0 300 300" role="img" aria-label="Ông già Noel cưỡi xe tuần lộc bay qua mặt trăng">
+                  <defs>
+                    <clipPath id="moonClip"><circle cx="150" cy="150" r="150"/></clipPath>
+                  </defs>
+                  <g clip-path="url(#moonClip)">
+                    <!-- sleigh + santa + reindeer silhouette -->
+                    <g class="sleigh" fill="#7a0c1d">
+                      <g transform="translate(58,86)">
+                        <path d="M6 44 q4 14 26 14 l52 0 q16 0 20 -12 l3 -8 -10 0 q-3 6 -12 6 l-58 0 q-12 0 -15 -8 z"/>
+                        <path d="M20 38 q-2 -20 14 -26 q4 -10 14 -10 q11 0 14 9 q13 3 12 16 l-2 11 z"/>
+                        <circle cx="46" cy="-4" r="8"/>
+                        <path d="M38 -10 q8 -12 18 -6 q-8 2 -10 6 q-6 -2 -8 0z"/>
+                        <path d="M96 30 l34 -8" stroke="#7a0c1d" stroke-width="4" fill="none"/>
+                        <g transform="translate(128,-2)">
+                          <ellipse cx="22" cy="26" rx="24" ry="11"/>
+                          <path d="M40 18 l12 -10 q3 -3 6 0 l-2 6 q6 -4 10 -2 l-8 8 q2 8 -2 12 l-6 -2 q2 -6 -2 -10 l-8 4z"/>
+                          <path d="M6 32 l-5 14 M16 36 l-2 13 M30 36 l3 13 M40 32 l7 12" stroke="#7a0c1d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                          <path d="M-2 24 q-7 3 -5 10" stroke="#7a0c1d" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        </g>
+                      </g>
+                    </g>
+                    <!-- pine forest silhouette -->
+                    <g fill="#7a0c1d">
+                      <path d="M-5 305 L28 218 L44 252 L58 205 L84 258 L96 228 L112 305 Z"/>
+                      <path d="M196 305 L214 232 L232 268 L250 214 L272 262 L286 238 L308 305 Z"/>
+                      <path d="M30 305 L52 246 L74 305 Z" opacity=".85"/>
+                      <path d="M232 305 L254 248 L278 305 Z" opacity=".85"/>
+                      <rect x="0" y="292" width="300" height="10"/>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <div class="flap" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="big-script">Merry <span class="gold">Christmas</span></div>
+          <div class="to-line" id="toLine"></div>
+          <div class="tap-hint">🎁 Chạm để mở thiệp</div>
+        </button>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step" id="step2">
+        <div style="width:100%" id="garlandStep2"></div>
+        <div class="letter">
+          <h2>🎄 Merry Christmas 🎄</h2>
+          <div class="greet" id="letterGreet"></div>
+          <div class="letter-body"><span id="typedText"></span><span class="cursor" id="typeCursor"></span></div>
+          <div class="sign" id="letterSign"></div>
+          <button class="btn btn-gold btn-block" id="skipBtn" type="button">Xem hết thư »</button>
+          <button class="btn btn-gold btn-block" id="finaleBtn" type="button">Có một điều nữa nè ❤️</button>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="step" id="step3">
+        <div class="finale-stage" id="finaleStage">
+          <div class="phrase-field" id="phraseField"></div>
+          <div class="finale-title">
+            <div class="t1">Merry Christmas</div>
+            <div class="t2" id="finaleSub"></div>
+          </div>
+          <div class="finale-top" id="garlandStep3"></div>
+          <div class="drag-hint">✦ Kéo / di chuột để nghiêng xem chữ bay ✦</div>
+          <div class="finale-chars" aria-hidden="true">
+            <div class="ch">🎅</div>
+            <div class="ch">⛄</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      /* ================= Data ================= */
+      var DEFAULT_MSG = "Hôm nay 24/12 là ngày lễ Noel, anh chúc cho cô gái của anh sẽ có một ngày lễ Noel thật vui vẻ và hạnh phúc, chúc cho em luôn luôn gặp nhiều may mắn trong cuộc sống... anh yêu bé của anh nhiều lắmmmm. Giáng Sinh vui vẻ nhé! ❤️";
+      var DEFAULT_PHRASES = [
+        "Merry Christmas",
+        "Giáng Sinh an lành",
+        "Giáng Sinh vui vẻ",
+        "Yêu em mãi mãi",
+        "Giáng Sinh vui vẻ nhé",
+        "Chúc em luôn hạnh phúc",
+        "Ấm áp bên nhau",
+        "Mãi bên nhau nhé",
+        "Noel ấm áp",
+        "Thương em nhiều lắm",
+        "Bình an và may mắn",
+        "Em là món quà đẹp nhất"
+      ];
+
+      /* ================= Helpers ================= */
+      function $(id){ return document.getElementById(id); }
+      var toastTimer = null;
+      function toast(msg){
+        var t = $("toast"); t.textContent = msg; t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+      }
+      function b64e(str){
+        var bytes = new TextEncoder().encode(str);
+        var bin = ""; bytes.forEach(function(b){ bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+      }
+      function b64d(s){
+        s = String(s).replace(/-/g,"+").replace(/_/g,"/");
+        while (s.length % 4) s += "=";
+        var bin = atob(s);
+        var bytes = new Uint8Array(bin.length);
+        for (var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      /* Garland SVG (pine swag + ornaments + bow) */
+      function garlandSVG(){
+        return '<svg class="garland" viewBox="0 0 400 84" aria-hidden="true">'
+        + '<path d="M-8 6 Q 100 80 200 36 Q 300 80 408 6" fill="none" stroke="#0b3d2e" stroke-width="17" stroke-linecap="round"/>'
+        + '<path d="M-8 6 Q 100 80 200 36 Q 300 80 408 6" fill="none" stroke="#1d7a45" stroke-width="9" stroke-linecap="round" stroke-dasharray="3 9"/>'
+        + '<g stroke="#f4d58d" stroke-width="1.6">'
+        + '<line x1="62" y1="42" x2="62" y2="54"/><line x1="128" y1="58" x2="128" y2="70"/><line x1="272" y1="58" x2="272" y2="70"/><line x1="338" y1="42" x2="338" y2="54"/>'
+        + '</g>'
+        + '<g>'
+        + '<circle cx="62" cy="61" r="7" fill="#d90429"/><circle cx="128" cy="77" r="7" fill="#ffc857"/>'
+        + '<circle cx="272" cy="77" r="7" fill="#ffc857"/><circle cx="338" cy="61" r="7" fill="#d90429"/>'
+        + '<circle cx="95" cy="52" r="5" fill="#fff"/><circle cx="305" cy="52" r="5" fill="#fff"/>'
+        + '<circle cx="165" cy="58" r="5" fill="#d90429"/><circle cx="235" cy="58" r="5" fill="#d90429"/>'
+        + '</g>'
+        + '<g transform="translate(200,38)">'
+        + '<path d="M0 0 C -26 -20 -44 -12 -40 2 C -37 13 -18 12 0 2 Z" fill="#d90429"/>'
+        + '<path d="M0 0 C 26 -20 44 -12 40 2 C 37 13 18 12 0 2 Z" fill="#d90429"/>'
+        + '<path d="M-4 6 L -10 26 L -2 22 L 3 27 L 5 8 Z" fill="#b3001b"/>'
+        + '<path d="M4 6 L 10 26 L 2 22 L -3 27 L -5 8 Z" fill="#b3001b"/>'
+        + '<circle cx="0" cy="1" r="7.5" fill="#8f0f22" stroke="#ffc857" stroke-width="2"/>'
+        + '</g></svg>';
+      }
+      $("garlandCreate").innerHTML = garlandSVG();
+      $("garlandStep1").innerHTML = garlandSVG();
+      $("garlandStep2").innerHTML = garlandSVG();
+      $("garlandStep3").innerHTML = garlandSVG();
+
+      /* ================= Snow ================= */
+      var snow = { flakes: [], heavy: false };
+      (function initSnow(){
+        var cv = $("snowCanvas"), ctx = cv.getContext("2d");
+        var W, H;
+        function resize(){
+          W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
+          var n = Math.min(170, Math.floor(W * H / 11000));
+          snow.flakes = [];
+          for (var i=0;i<n;i++) snow.flakes.push({
+            x: Math.random()*W, y: Math.random()*H,
+            r: .8 + Math.random()*2.4, s: .35 + Math.random()*1.1,
+            drift: Math.random()*Math.PI*2, ds: .004 + Math.random()*.012,
+            o: .35 + Math.random()*.6
+          });
+        }
+        window.addEventListener("resize", resize); resize();
+        (function loop(){
+          ctx.clearRect(0,0,W,H);
+          var boost = snow.heavy ? 2.1 : 1;
+          ctx.fillStyle = "#fff";
+          for (var i=0;i<snow.flakes.length;i++){
+            var f = snow.flakes[i];
+            f.y += f.s * boost; f.drift += f.ds; f.x += Math.sin(f.drift) * .55;
+            if (f.y > H + 6){ f.y = -6; f.x = Math.random()*W; }
+            if (f.x > W + 6) f.x = -6; if (f.x < -6) f.x = W + 6;
+            ctx.globalAlpha = f.o;
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(loop);
+        })();
+      })();
+
+      /* ================= Parse URL -> recipient data ================= */
+      function parseRecipient(){
+        var sp = new URLSearchParams(window.location.search);
+        if (!(sp.has("to") || sp.has("msg") || sp.has("from") || sp.has("phrases"))) return null;
+        var isB64 = sp.get("enc") === "b64";
+        function getP(k){
+          var v = sp.get(k); if (v == null) return "";
+          if (isB64){ try { return b64d(v); } catch(e){ return v; } }
+          return v;
+        }
+        var msg = getP("msg");
+        /* gentle auto-detect: a long token-like msg is probably base64url */
+        if (!isB64 && msg.length > 40 && /^[A-Za-z0-9_-]+$/.test(msg)){
+          try { var dec = b64d(msg); if (dec.indexOf(" ") > -1 && dec.length > 10) msg = dec; } catch(e){}
+        }
+        var phRaw = getP("phrases");
+        var phrases = phRaw ? phRaw.split("|").map(function(s){ return s.trim(); }).filter(Boolean) : DEFAULT_PHRASES.slice();
+        return {
+          to: getP("to"),
+          from: getP("from"),
+          msg: msg || DEFAULT_MSG,
+          phrases: phrases.length ? phrases : DEFAULT_PHRASES.slice()
+        };
+      }
+
+      /* ================= Recipient experience ================= */
+      var typing = { timer: null, full: "", idx: 0, done: false };
+      function showStep(n){
+        [1,2,3].forEach(function(i){ $("step"+i).classList.toggle("active", i === n); });
+        window.scrollTo(0,0);
+        snow.heavy = (n === 3);
+      }
+      function startRecipient(data, isPreview){
+        $("createMode").style.display = "none";
+        $("recipientMode").classList.add("on");
+        $("closePreview").classList.toggle("show", !!isPreview);
+        $("toLine").textContent = data.to ? ("Gửi tặng " + data.to + " 💌") : "";
+        $("letterGreet").textContent = data.to ? ("Gửi " + data.to + ",") : "Gửi bạn,";
+        $("letterSign").textContent = data.from ? ("— " + data.from + " ❤️") : "";
+        $("finaleSub").textContent = data.to ? ("Dành tặng " + data.to + " — Giáng Sinh an lành nhé!") : "Giáng Sinh an lành nhé!";
+        typing.full = data.msg;
+        buildFinale(data.phrases);
+        showStep(1);
+
+        $("openCardBtn").onclick = function(){
+          if ($("moonScene").classList.contains("opening")) return;
+          $("moonScene").classList.add("opening");
+          setTimeout(function(){ showStep(2); startTyping(); }, 950);
+        };
+        $("finaleBtn").onclick = function(){ showStep(3); };
+        $("skipBtn").onclick = finishTyping;
+      }
+      function startTyping(){
+        typing.idx = 0; typing.done = false;
+        $("typedText").textContent = "";
+        $("typeCursor").style.display = "inline-block";
+        $("skipBtn").style.display = "block";
+        $("finaleBtn").style.display = "none";
+        $("letterSign").classList.remove("show");
+        clearInterval(typing.timer);
+        typing.timer = setInterval(function(){
+          typing.idx++;
+          $("typedText").textContent = typing.full.slice(0, typing.idx);
+          if (typing.idx >= typing.full.length) finishTyping();
+        }, 30);
+      }
+      function finishTyping(){
+        if (typing.done) { return; }
+        typing.done = true;
+        clearInterval(typing.timer);
+        $("typedText").textContent = typing.full;
+        $("typeCursor").style.display = "none";
+        $("skipBtn").style.display = "none";
+        $("letterSign").classList.add("show");
+        $("finaleBtn").style.display = "block";
+      }
+
+      /* Finale: falling phrases + 3D tilt */
+      var tilt = { tx: 0, ty: 0, cx: 0, cy: 0, raf: null };
+      function buildFinale(phrases){
+        var field = $("phraseField");
+        field.innerHTML = "";
+        var total = 30;
+        for (var i=0;i<total;i++){
+          var text = phrases[i % phrases.length];
+          var outer = document.createElement("div");
+          outer.className = "phrase";
+          var size = 16 + Math.random()*22;
+          var depth = -140 + Math.random()*300;
+          outer.style.left = (Math.random()*58) + "%";
+          outer.style.animationDuration = (10 + Math.random()*10) + "s";
+          outer.style.animationDelay = (-Math.random()*18) + "s";
+          outer.style.opacity = (0.5 + Math.random()*0.5).toFixed(2);
+          outer.style.zIndex = depth > 40 ? 3 : 1;
+          var span = document.createElement("span");
+          span.textContent = text;
+          span.style.fontSize = size.toFixed(0) + "px";
+          span.style.transform = "rotate(" + (-14 + Math.random()*28).toFixed(0) + "deg) translateZ(" + depth.toFixed(0) + "px)";
+          span.style.animationDuration = (2.6 + Math.random()*2.4) + "s";
+          outer.appendChild(span);
+          field.appendChild(outer);
+        }
+        var stage = $("finaleStage");
+        function onMove(cx, cy){
+          var r = stage.getBoundingClientRect();
+          tilt.tx = ((cx - r.left) / r.width - .5) * 2;
+          tilt.ty = ((cy - r.top) / r.height - .5) * 2;
+        }
+        stage.onpointermove = function(e){ onMove(e.clientX, e.clientY); };
+        stage.ontouchmove = function(e){ if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); };
+        stage.onpointerleave = function(){ tilt.tx = 0; tilt.ty = 0; };
+        if (!tilt.raf){
+          (function tiltLoop(){
+            tilt.cx += (tilt.tx - tilt.cx) * .06;
+            tilt.cy += (tilt.ty - tilt.cy) * .06;
+            $("phraseField").style.transform = "rotateY(" + (tilt.cx*15).toFixed(2) + "deg) rotateX(" + (-tilt.cy*13).toFixed(2) + "deg)";
+            tilt.raf = requestAnimationFrame(tiltLoop);
+          })();
+        }
+      }
+
+      $("closePreview").addEventListener("click", function(){
+        $("recipientMode").classList.remove("on");
+        $("createMode").style.display = "";
+        $("closePreview").classList.remove("show");
+        $("moonScene").classList.remove("opening");
+        snow.heavy = false;
+        clearInterval(typing.timer);
+        window.scrollTo(0,0);
+      });
+
+      /* ================= Create mode ================= */
+      $("fMsg").value = DEFAULT_MSG;
+      $("fPhrases").value = DEFAULT_PHRASES.join("\n");
+      var currentLink = "";
+
+      function readForm(){
+        var phrases = $("fPhrases").value.split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+        return {
+          to: $("fTo").value.trim(),
+          from: $("fFrom").value.trim(),
+          msg: $("fMsg").value.trim() || DEFAULT_MSG,
+          phrases: phrases.length ? phrases : DEFAULT_PHRASES.slice()
+        };
+      }
+      function buildLink(){
+        var d = readForm();
+        var base = window.location.href.split("?")[0].split("#")[0];
+        var p = new URLSearchParams();
+        if (d.to) p.set("to", b64e(d.to));
+        if (d.from) p.set("from", b64e(d.from));
+        p.set("msg", b64e(d.msg));
+        p.set("phrases", b64e(d.phrases.join("|")));
+        p.set("enc", "b64");
+        currentLink = base + "?" + p.toString();
+        return currentLink;
+      }
+      $("makeLinkBtn").addEventListener("click", function(){
+        var link = buildLink();
+        $("linkText").textContent = link;
+        $("linkBox").classList.add("show");
+        $("linkBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        toast("Đã tạo link thiệp 🎄");
+      });
+      $("copyBtn").addEventListener("click", function(){
+        var link = currentLink || buildLink();
+        function done(){ toast("Đã sao chép link thiệp 📋"); }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(link).then(done).catch(function(){ fallbackCopy(link); done(); });
+        } else { fallbackCopy(link); done(); }
+      });
+      function fallbackCopy(text){
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch(e){}
+        document.body.removeChild(ta);
+      }
+      $("openLinkBtn").addEventListener("click", function(){
+        window.location.href = currentLink || buildLink();
+      });
+      $("previewBtn").addEventListener("click", function(){
+        buildLink();
+        startRecipient(readForm(), true);
+        toast("Đang xem thử — đây là những gì người nhận thấy 👀");
+      });
+
+      /* ================= QR card image ================= */
+      function heartPath(ctx, cx, cy, w, h){
+        ctx.beginPath();
+        var top = cy - h * .38, bottom = cy + h * .52;
+        ctx.moveTo(cx, bottom);
+        ctx.bezierCurveTo(cx - w * .62, cy + h * .08, cx - w * .52, top - h * .18, cx - w * .26, top);
+        ctx.bezierCurveTo(cx - w * .1, top, cx, cy - h * .1, cx, top + h * .1);
+        ctx.bezierCurveTo(cx, cy - h * .1, cx + w * .1, top, cx + w * .26, top);
+        ctx.bezierCurveTo(cx + w * .52, top - h * .18, cx + w * .62, cy + h * .08, cx, bottom);
+        ctx.closePath();
+      }
+      function drawTree(ctx, x, groundY, s, flip){
+        ctx.save(); ctx.translate(x, groundY); ctx.scale(flip ? -s : s, s);
+        ctx.fillStyle = "#5b3a1e"; ctx.fillRect(-7, -26, 14, 26);
+        var greens = ["#14532d", "#1d7a45", "#2d6a4f"];
+        for (var i=0;i<3;i++){
+          var w = 118 - i*26, y = -26 - i*44;
+          ctx.fillStyle = greens[i];
+          ctx.beginPath(); ctx.moveTo(-w/2, y); ctx.lineTo(w/2, y); ctx.lineTo(0, y - 62); ctx.closePath(); ctx.fill();
+        }
+        var orn = ["#d90429", "#ffc857", "#ffffff", "#ffc857", "#d90429", "#ffffff"];
+        var pos = [[-26,-58],[20,-70],[0,-104],[-16,-128],[14,-150],[0,-176]];
+        for (var j=0;j<pos.length;j++){ ctx.fillStyle = orn[j]; ctx.beginPath(); ctx.arc(pos[j][0], pos[j][1], 6, 0, Math.PI*2); ctx.fill(); }
+        ctx.fillStyle = "#ffc857";
+        ctx.beginPath();
+        var cx=0, cy=-212;
+        for (var k=0;k<5;k++){
+          var a = -Math.PI/2 + k*(Math.PI*2/5), a2 = a + Math.PI/5;
+          ctx.lineTo(cx + Math.cos(a)*13, cy + Math.sin(a)*13);
+          ctx.lineTo(cx + Math.cos(a2)*5.5, cy + Math.sin(a2)*5.5);
+        }
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+        /* gifts */
+        ctx.save(); ctx.translate(x, groundY);
+        ctx.font = "44px serif"; ctx.textAlign = "center";
+        ctx.fillText("🎁", flip ? 58 : -58, 4);
+        ctx.font = "32px serif";
+        ctx.fillText("🎁", flip ? 96 : -96, 2);
+        ctx.restore();
+      }
+      function drawGarlandCanvas(ctx, W){
+        ctx.save();
+        ctx.strokeStyle = "#0b3d2e"; ctx.lineWidth = 22; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(-10, 8); ctx.quadraticCurveTo(W*.25, 118, W*.5, 58); ctx.quadraticCurveTo(W*.75, 118, W+10, 8); ctx.stroke();
+        ctx.strokeStyle = "#1d7a45"; ctx.lineWidth = 10; ctx.setLineDash([4, 12]);
+        ctx.beginPath(); ctx.moveTo(-10, 8); ctx.quadraticCurveTo(W*.25, 118, W*.5, 58); ctx.quadraticCurveTo(W*.75, 118, W+10, 8); ctx.stroke();
+        ctx.setLineDash([]);
+        var pts = [[.13,64,"#d90429"],[.27,84,"#ffc857"],[.4,66,"#ffffff"],[.6,66,"#ffffff"],[.73,84,"#ffc857"],[.87,64,"#d90429"]];
+        pts.forEach(function(p){
+          ctx.strokeStyle = "#f4d58d"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(W*p[0], p[1]-16); ctx.lineTo(W*p[0], p[1]); ctx.stroke();
+          ctx.fillStyle = p[2]; ctx.beginPath(); ctx.arc(W*p[0], p[1]+8, 10, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255,.65)"; ctx.beginPath(); ctx.arc(W*p[0]-3, p[1]+5, 3, 0, Math.PI*2); ctx.fill();
+        });
+        /* bow */
+        ctx.translate(W/2, 62);
+        ctx.fillStyle = "#d90429";
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(-42,-30,-66,-16,-60,4); ctx.bezierCurveTo(-55,20,-24,16,0,4); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(42,-30,66,-16,60,4); ctx.bezierCurveTo(55,20,24,16,0,4); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#b3001b";
+        ctx.beginPath(); ctx.moveTo(-5,8); ctx.lineTo(-15,42); ctx.lineTo(-4,34); ctx.lineTo(3,44); ctx.lineTo(6,10); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(5,8); ctx.lineTo(15,42); ctx.lineTo(4,34); ctx.lineTo(-3,44); ctx.lineTo(-6,10); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#8f0f22"; ctx.strokeStyle = "#ffc857"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0,2,11,0,Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+
+      $("makeQrBtn").addEventListener("click", function(){
+        var link = buildLink();
+        $("linkText").textContent = link;
+        $("linkBox").classList.add("show");
+        drawCard(link);
+      });
+
+      function drawCard(link){
+        var cv = $("cardCanvas"), ctx = cv.getContext("2d");
+        var W = cv.width, H = cv.height;
+        var d = readForm();
+        /* background */
+        var g = ctx.createLinearGradient(0,0,0,H);
+        g.addColorStop(0, "#c1122e"); g.addColorStop(.55, "#9c0d22"); g.addColorStop(1, "#660714");
+        ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+        /* snow dots */
+        ctx.fillStyle = "#ffffff";
+        for (var i=0;i<130;i++){
+          ctx.globalAlpha = .12 + Math.random()*.5;
+          ctx.beginPath(); ctx.arc(Math.random()*W, Math.random()*H, .8 + Math.random()*2.4, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        /* gold frame */
+        ctx.strokeStyle = "#ffc857"; ctx.lineWidth = 6; ctx.strokeRect(18,18,W-36,H-36);
+        ctx.strokeStyle = "rgba(244,213,141,.55)"; ctx.lineWidth = 2; ctx.strokeRect(32,32,W-64,H-64);
+
+        drawGarlandCanvas(ctx, W);
+
+        var finish = function(){
+          /* title */
+          ctx.textAlign = "center";
+          try { ctx.font = '92px "Great Vibes", cursive'; } catch(e){ ctx.font = "92px cursive"; }
+          ctx.fillStyle = "#ffffff";
+          ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
+          ctx.fillText("Merry Christmas", W/2, 218);
+          ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+          ctx.font = "64px serif";
+          ctx.fillText("🎅", W/2 - 250, 208);
+          ctx.fillText("🦌", W/2 + 250, 208);
+          if (d.to){
+            ctx.font = '700 44px "Dancing Script", cursive';
+            ctx.fillStyle = "#ffe9a8";
+            ctx.fillText("Gửi tặng " + d.to, W/2, 282);
+          }
+          /* heart + QR */
+          var hcx = W/2, hcy = 660, hw = 560, hh = 540;
+          ctx.save();
+          heartPath(ctx, hcx, hcy, hw, hh);
+          ctx.fillStyle = "#ffffff"; ctx.fill();
+          ctx.clip();
+          if (drawCard._qrCanvas){
+            var qrSize = 400;
+            ctx.drawImage(drawCard._qrCanvas, hcx - qrSize/2, hcy - qrSize/2 - 6, qrSize, qrSize);
+          } else {
+            ctx.fillStyle = "#7a0c1d"; ctx.font = "700 34px sans-serif";
+            ctx.fillText("Quét để mở thiệp", hcx, hcy);
+          }
+          ctx.restore();
+          heartPath(ctx, hcx, hcy, hw, hh);
+          ctx.strokeStyle = "#ffc857"; ctx.lineWidth = 9; ctx.stroke();
+          ctx.font = '700 40px "Dancing Script", cursive';
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText("Quét mã QR để mở thiệp 💌", W/2, 1012);
+          /* trees + gifts */
+          drawTree(ctx, 128, 1228, 1, false);
+          drawTree(ctx, W - 128, 1228, 1, true);
+          /* names */
+          ctx.font = '700 42px "Dancing Script", cursive';
+          ctx.fillStyle = "#ffe9a8";
+          var line1 = d.from ? ("Từ: " + d.from) : "Giáng Sinh an lành!";
+          ctx.fillText(line1, W/2, 1130);
+          ctx.font = "600 27px sans-serif";
+          ctx.fillStyle = "rgba(255,248,236,.9)";
+          ctx.fillText("🎄 Giáng Sinh vui vẻ 🎄", W/2, 1180);
+          $("qrArea").classList.add("show");
+          $("qrArea").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          toast("Đã tạo ảnh thiệp QR 💌 Nhớ bấm tải xuống nhé!");
+        };
+
+        function makeQR(){
+          if (window.QRCode && QRCode.toCanvas){
+            var qc = document.createElement("canvas");
+            QRCode.toCanvas(qc, link, { width: 440, margin: 1, color: { dark: "#6d0a18", light: "#ffffff" } }, function(err){
+              if (!err) drawCard._qrCanvas = qc; else drawCard._qrCanvas = null;
+              finish();
+            });
+          } else {
+            drawCard._qrCanvas = null;
+            finish();
+            toast("Chưa tải được thư viện QR — kiểm tra mạng rồi thử lại nhé");
+          }
+        }
+        if (document.fonts && document.fonts.ready){
+          Promise.race([
+            Promise.all([
+              document.fonts.load('92px "Great Vibes"'),
+              document.fonts.load('700 44px "Dancing Script"')
+            ]),
+            new Promise(function(r){ setTimeout(r, 1200); })
+          ]).then(makeQR);
+        } else { makeQR(); }
+      }
+
+      $("downloadBtn").addEventListener("click", function(){
+        var cv = $("cardCanvas");
+        if (cv.toBlob){
+          cv.toBlob(function(blob){
+            if (!blob){ toast("Không tải được ảnh, hãy thử lại"); return; }
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "thiep-noel-qr.png";
+            document.body.appendChild(a); a.click();
+            setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+            toast("Đang tải ảnh thiệp xuống ⬇");
+          }, "image/png");
+        }
+      });
+
+      /* ================= Boot ================= */
+      var recipient = parseRecipient();
+      if (recipient) startRecipient(recipient, false);
+    </script>
+  </body>
+</html>
