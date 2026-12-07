@@ -98,6 +98,13 @@
         border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px;display:none;backdrop-filter:blur(4px);
       }
       .close-preview.show{display:block}
+      .music-btn{
+        position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:95;width:52px;height:52px;min-height:52px;border-radius:50%;
+        background:rgba(0,0,0,.45);color:#fff;border:1.5px solid rgba(255,200,87,.8);font-size:23px;cursor:pointer;display:none;
+        align-items:center;justify-content:center;backdrop-filter:blur(4px);-webkit-tap-highlight-color:transparent;
+      }
+      .music-btn.show{display:flex}
+      .music-btn.playing{animation:pulse 1.8s ease-in-out infinite}
 
       /* Step 1 — closed card */
       .moon-scene{position:relative;width:min(78vw,320px);aspect-ratio:1;margin-top:26px;perspective:900px}
@@ -174,6 +181,7 @@
   <body>
     <canvas id="snowCanvas" aria-hidden="true"></canvas>
     <button class="close-preview" id="closePreview" type="button">✕ Đóng xem thử</button>
+    <button class="music-btn" id="musicBtn" type="button" aria-label="Bật / tắt nhạc Giáng Sinh">🔇</button>
 
     <!-- ================= CREATE MODE ================= -->
     <main id="createMode">
@@ -419,6 +427,78 @@
         })();
       })();
 
+      /* ================= Christmas music (Web Audio music box) ================= */
+      var N = { C3:130.81, G3:196.00, C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00 };
+      var MELODY = [
+        ["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
+        ["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",1],["E4",1],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2],
+        ["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
+        ["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",1],["E4",1],["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]
+      ];
+      var BEAT = .40;
+      var music = { ctx: null, master: null, playing: false, timer: null, idx: 0, nextTime: 0, barPos: 0 };
+      function musicNote(freq, t, dur, vol){
+        var ctx = music.ctx;
+        var g = ctx.createGain(); g.connect(music.master);
+        var o1 = ctx.createOscillator(); o1.type = "sine"; o1.frequency.value = freq;
+        var o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.value = freq * 2;
+        var o3 = ctx.createOscillator(); o3.type = "sine"; o3.frequency.value = freq * 3;
+        var g2 = ctx.createGain(); g2.gain.value = .30;
+        var g3 = ctx.createGain(); g3.gain.value = .10;
+        o1.connect(g); o2.connect(g2); g2.connect(g); o3.connect(g3); g3.connect(g);
+        var dec = Math.min(Math.max(dur * .92, .18), 1.4);
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(vol, t + .008);
+        g.gain.exponentialRampToValueAtTime(.0001, t + dec);
+        [o1, o2, o3].forEach(function(o){ o.start(t); o.stop(t + dec + .05); });
+      }
+      function musicScheduler(){
+        while (music.nextTime < music.ctx.currentTime + .3){
+          var item = MELODY[music.idx];
+          var dur = item[1] * BEAT;
+          musicNote(N[item[0]], music.nextTime, dur, .5);
+          if (music.barPos % 8 === 0){
+            var bass = (Math.floor(music.barPos / 8) % 2 === 0) ? N.C3 : N.G3;
+            musicNote(bass, music.nextTime, BEAT * 6, .15);
+          }
+          music.barPos += item[1];
+          music.nextTime += dur;
+          music.idx = (music.idx + 1) % MELODY.length;
+          if (music.idx === 0) music.barPos = 0;
+        }
+      }
+      function startMusic(){
+        if (music.playing){ if (music.ctx && music.ctx.state === "suspended") music.ctx.resume(); return; }
+        try {
+          if (!music.ctx){
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            music.ctx = new AC();
+            music.master = music.ctx.createGain();
+            music.master.gain.value = .55;
+            music.master.connect(music.ctx.destination);
+          }
+          if (music.ctx.state === "suspended") music.ctx.resume();
+          music.idx = 0; music.barPos = 0;
+          music.nextTime = music.ctx.currentTime + .06;
+          music.timer = setInterval(musicScheduler, 90);
+          music.playing = true;
+          updateMusicBtn();
+        } catch(e){}
+      }
+      function stopMusic(){
+        if (music.timer) clearInterval(music.timer);
+        music.timer = null; music.playing = false;
+        if (music.ctx) music.ctx.suspend();
+        updateMusicBtn();
+      }
+      function updateMusicBtn(){
+        var b = $("musicBtn");
+        b.textContent = music.playing ? "🔊" : "🔇";
+        b.classList.toggle("playing", music.playing);
+      }
+      $("musicBtn").addEventListener("click", function(){ if (music.playing) stopMusic(); else startMusic(); });
+
       /* ================= Parse URL -> recipient data ================= */
       function parseRecipient(){
         var sp = new URLSearchParams(window.location.search);
@@ -454,6 +534,7 @@
       function startRecipient(data, isPreview){
         $("createMode").style.display = "none";
         $("recipientMode").classList.add("on");
+        $("musicBtn").classList.add("show");
         $("closePreview").classList.toggle("show", !!isPreview);
         $("toLine").textContent = data.to ? ("Gửi tặng " + data.to + " 💌") : "";
         $("letterGreet").textContent = data.to ? ("Gửi " + data.to + ",") : "Gửi bạn,";
@@ -465,10 +546,11 @@
 
         $("openCardBtn").onclick = function(){
           if ($("moonScene").classList.contains("opening")) return;
+          startMusic();
           $("moonScene").classList.add("opening");
           setTimeout(function(){ showStep(2); startTyping(); }, 950);
         };
-        $("finaleBtn").onclick = function(){ showStep(3); };
+        $("finaleBtn").onclick = function(){ startMusic(); showStep(3); };
         $("skipBtn").onclick = finishTyping;
       }
       function startTyping(){
@@ -620,6 +702,8 @@
       }
 
       $("closePreview").addEventListener("click", function(){
+        stopMusic();
+        $("musicBtn").classList.remove("show");
         $("recipientMode").classList.remove("on");
         $("createMode").style.display = "";
         $("closePreview").classList.remove("show");
