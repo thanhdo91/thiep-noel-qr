@@ -121,7 +121,7 @@
         box-shadow:0 0 0 6px rgba(255,200,87,.85),0 0 60px rgba(255,220,130,.55),0 24px 50px rgba(0,0,0,.45)}
       .moon svg{position:absolute;inset:0;width:100%;height:100%}
       .sleigh{animation:fly 7s ease-in-out infinite}
-      @keyframes fly{0%,100%{transform:translate(-6px,4px)}50%{transform:translate(10px,-6px)}}
+      @keyframes fly{0%,100%{transform:translate(-20px,5px)}50%{transform:translate(22px,-7px)}}
       .tap-card{cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;background:none;border:none;color:inherit;padding:0;width:100%;display:flex;flex-direction:column;align-items:center;min-height:0}
       .big-script{font-family:"Great Vibes",cursive;font-size:clamp(54px,15vw,84px);line-height:1.1;margin:26px 0 0;color:#fff;text-shadow:0 3px 0 rgba(95,10,22,.85),0 12px 30px rgba(0,0,0,.55);text-align:center}
       .big-script .gold{color:var(--gold)}
@@ -193,7 +193,7 @@
       .phrase{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform;transform-style:preserve-3d}
       .phrase span{display:inline-block;font-family:"Dancing Script",cursive;font-weight:700;color:#fff;text-shadow:0 2px 10px rgba(95,10,22,.65),0 0 22px rgba(255,255,255,.25)}
       .finale-chars{position:absolute;left:0;right:0;bottom:2.5%;display:flex;justify-content:space-between;align-items:flex-end;padding:0 4vw;pointer-events:none;z-index:5}
-      .finale-chars .ch{width:clamp(112px,31vw,178px);line-height:1;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));animation:bob 3.2s ease-in-out infinite}
+      .finale-chars .ch{width:clamp(138px,37vw,208px);line-height:1;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));animation:bob 3.2s ease-in-out infinite}
       .finale-chars .ch svg{width:100%;height:auto;display:block}
       .finale-chars .ch:last-child{animation-delay:-1.6s}
       @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
@@ -307,18 +307,23 @@
                         <path d="M228 168 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/>
                       </g>
                       <g class="sleigh" fill="#8f0f22">
-                        <g transform="translate(52,96) scale(.92)">
-                          <path d="M6 44 q4 14 26 14 l52 0 q16 0 20 -12 l3 -8 -10 0 q-3 6 -12 6 l-58 0 q-12 0 -15 -8 z"/>
-                          <path d="M20 38 q-2 -20 14 -26 q4 -10 14 -10 q11 0 14 9 q13 3 12 16 l-2 11 z"/>
-                          <circle cx="46" cy="-4" r="8"/>
-                          <path d="M38 -10 q8 -12 18 -6 q-8 2 -10 6 q-6 -2 -8 0z"/>
-                          <path d="M96 30 l34 -8" stroke="#8f0f22" stroke-width="4" fill="none"/>
-                          <g transform="translate(128,-2)">
-                            <ellipse cx="22" cy="26" rx="24" ry="11"/>
-                            <path d="M40 18 l12 -10 q3 -3 6 0 l-2 6 q6 -4 10 -2 l-8 8 q2 8 -2 12 l-6 -2 q2 -6 -2 -10 l-8 4z"/>
-                            <path d="M6 32 l-5 14 M16 36 l-2 13 M30 36 l3 13 M40 32 l7 12" stroke="#8f0f22" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-                            <path d="M-2 24 q-7 3 -5 10" stroke="#8f0f22" stroke-width="4" fill="none" stroke-linecap="round"/>
-                          </g>
+                        <g transform="translate(46,102) scale(.9)">
+                          <path d="M88 32 q34 -12 64 -18" stroke="#8f0f22" stroke-width="2.6" fill="none"/>
+                          <path d="M6 58 q4 13 22 13 l46 0 q15 0 19 -11 l3 -7 -9 0 q-3 5 -11 5 l-48 0 q-11 0 -14 -7z"/>
+                          <path d="M2 78 q42 9 88 3" stroke="#8f0f22" stroke-width="4" fill="none" stroke-linecap="round"/>
+                          <circle cx="24" cy="38" r="10"/>
+                          <path d="M28 56 q-2 -19 13 -24 q3 -10 13 -10 q11 0 13 9 q12 3 11 15 l-1 10z"/>
+                          <circle cx="48" cy="15" r="8.5"/>
+                          <path d="M40 10 q7 -10 16 -5 q-7 1 -9 5 q-5 -2 -7 0z"/>
+                          <path d="M150 44 l16 7 l13 -2 M146 47 l11 11 M104 44 l-15 5 l-13 -3 M108 47 l-9 11" stroke="#8f0f22" stroke-width="5" fill="none" stroke-linecap="round"/>
+                          <ellipse cx="126" cy="34" rx="30" ry="12"/>
+                          <path d="M97 28 q-8 -2 -10 5 q6 3 11 0z"/>
+                          <path d="M148 30 l13 -17" stroke="#8f0f22" stroke-width="11" fill="none" stroke-linecap="round"/>
+                          <ellipse cx="169" cy="9" rx="11" ry="6.5" transform="rotate(-18 169 9)"/>
+                          <ellipse cx="178" cy="13" rx="6" ry="4" transform="rotate(-18 178 13)"/>
+                          <path d="M160 3 l-5 -7 l8 1z"/>
+                          <path d="M163 2 q-4 -13 -14 -17 M163 2 q0 -14 7 -20 M149 -14 q-6 -1 -9 -6 M170 -16 q5 -4 10 -4" stroke="#8f0f22" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                          <circle cx="150" cy="35" r="3"/>
                         </g>
                       </g>
                       <g fill="#8f0f22">
@@ -354,42 +359,66 @@
           <div class="finale-top" id="garlandStep3"></div>
           <div class="drag-hint">✦ Kéo chuột / vuốt tay để chữ bay ✦</div>
           <div class="finale-chars" aria-hidden="true">
-            <div class="ch"><svg viewBox="0 0 200 215" role="img" aria-label="Ông già Noel">
-              <path d="M100 112 c-40 0 -54 28 -56 66 l0 24 112 0 0-24 c-2-38 -16-66 -56-66z" fill="#c8102e"/>
-              <path d="M44 150 q-16 6 -18 26 q14 8 24 -2 q6 -12 -6 -24z" fill="#c8102e"/>
-              <path d="M156 150 q16 6 18 26 q-14 8 -24 -2 q-6 -12 6 -24z" fill="#c8102e"/>
-              <circle cx="27" cy="180" r="10" fill="#ffd9b8"/><circle cx="173" cy="180" r="10" fill="#ffd9b8"/>
-              <rect x="44" y="168" width="112" height="17" fill="#2b2320"/>
-              <rect x="87" y="163" width="26" height="27" rx="5" fill="none" stroke="#ffc857" stroke-width="6"/>
-              <rect x="92" y="112" width="16" height="90" fill="#fff"/>
-              <circle cx="100" cy="80" r="31" fill="#ffd9b8"/>
-              <path d="M69 86 q-6 50 31 60 q37 -10 31 -60 q-8 18 -31 18 q-23 0 -31 -18z" fill="#fff"/>
-              <path d="M100 97 q-17 -9 -26 2 q11 9 26 3 q15 6 26 -3 q-9 -11 -26 -2z" fill="#fff"/>
-              <circle cx="100" cy="93" r="5.5" fill="#f2a18c"/>
-              <circle cx="88" cy="77" r="3.6" fill="#2b2320"/><circle cx="112" cy="77" r="3.6" fill="#2b2320"/>
-              <ellipse cx="80" cy="90" rx="6" ry="4" fill="#ffb59e" opacity=".7"/><ellipse cx="120" cy="90" rx="6" ry="4" fill="#ffb59e" opacity=".7"/>
-              <path d="M66 66 q6 -34 40 -36 q30 -2 40 22 q3 10 -4 14 q-38 -12 -76 0z" fill="#c8102e"/>
-              <circle cx="147" cy="55" r="10" fill="#fff"/>
-              <rect x="64" y="60" width="72" height="15" rx="7.5" fill="#fff"/>
+            <div class="ch"><svg viewBox="0 0 220 240" role="img" aria-label="Ông già Noel">
+              <ellipse cx="110" cy="233" rx="82" ry="7" fill="#fff" opacity=".85"/>
+              <path d="M64 208 q-8 0 -8 8 l0 10 q0 6 8 6 l26 0 q6 0 5 -7 l-3 -12 q-2 -6 -10 -5z" fill="#2b2320"/>
+              <path d="M156 208 q8 0 8 8 l0 10 q0 6 -8 6 l-26 0 q-6 0 -5 -7 l3 -12 q2 -6 10 -5z" fill="#2b2320"/>
+              <path d="M62 114 L38 150" stroke="#c8102e" stroke-width="17" stroke-linecap="round"/>
+              <circle cx="35" cy="156" r="9" fill="#fff"/>
+              <circle cx="33" cy="165" r="7" fill="#ffd9b8"/>
+              <path d="M158 110 L186 76" stroke="#c8102e" stroke-width="17" stroke-linecap="round"/>
+              <circle cx="189" cy="70" r="9" fill="#fff"/>
+              <circle cx="193" cy="62" r="7" fill="#ffd9b8"/>
+              <g>
+                <circle cx="199" cy="30" r="4.5" fill="none" stroke="#e8a812" stroke-width="3"/>
+                <path d="M199 34 c8 0 12 7 12 14 l2 8 -28 0 2 -8 c0 -7 4 -14 12 -14z" fill="#ffc857" stroke="#e8a812" stroke-width="2"/>
+                <rect x="184" y="47" width="30" height="4" rx="2" fill="#e8a812"/>
+                <circle cx="199" cy="59" r="4" fill="#e8a812"/>
+              </g>
+              <path d="M110 94 C66 94 52 128 54 172 L56 204 Q110 220 164 204 L166 172 C168 128 154 94 110 94Z" fill="#c8102e"/>
+              <path d="M102 98 L118 98 L116 206 L104 206Z" fill="#fff"/>
+              <path d="M54 190 Q110 204 166 190 L164 204 Q110 220 56 204Z" fill="#fff"/>
+              <rect x="56" y="164" width="108" height="19" fill="#2b2320"/>
+              <rect x="97" y="160" width="26" height="27" rx="5" fill="none" stroke="#ffc857" stroke-width="6"/>
+              <circle cx="110" cy="57" r="24" fill="#ffd9b8"/>
+              <path d="M110 66 C88 66 78 82 80 102 C74 124 84 148 96 156 C92 146 93 136 97 130 C99 148 104 156 110 160 C116 156 121 148 123 130 C127 136 128 146 124 156 C136 148 146 124 140 102 C142 82 132 66 110 66Z" fill="#fff" stroke="#e8eef4" stroke-width="2"/>
+              <path d="M110 76 q-13 -7 -20 1 q8 7 20 2 q12 5 20 -2 q-7 -8 -20 -1z" fill="#fff"/>
+              <circle cx="110" cy="73" r="5" fill="#f2a18c"/>
+              <path d="M95 55 q5 -4 10 0 M115 55 q5 -4 10 0" stroke="#2b2320" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M93 47 q6 -4 12 -1 M115 46 q6 -3 12 1" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="90" cy="66" rx="6" ry="4" fill="#ffb59e" opacity=".75"/><ellipse cx="130" cy="66" rx="6" ry="4" fill="#ffb59e" opacity=".75"/>
+              <path d="M84 34 C84 12 104 2 122 7 C140 12 146 24 141 36 C122 28 102 27 84 34Z" fill="#c8102e"/>
+              <circle cx="143" cy="34" r="8.5" fill="#fff"/>
+              <rect x="81" y="29" width="60" height="13" rx="6.5" fill="#fff"/>
             </svg></div>
-            <div class="ch"><svg viewBox="0 0 200 215" role="img" aria-label="Người tuyết">
-              <path d="M52 128 L14 96 M148 128 L186 96" stroke="#7a4a21" stroke-width="7" stroke-linecap="round"/>
-              <path d="M14 96 l-8 -12 M14 96 l-14 -4 M186 96 l8 -12 M186 96 l14 -4" stroke="#7a4a21" stroke-width="5" stroke-linecap="round"/>
-              <ellipse cx="100" cy="168" rx="56" ry="44" fill="#fff"/>
-              <ellipse cx="100" cy="168" rx="56" ry="44" fill="none" stroke="#dbe9f5" stroke-width="3"/>
-              <circle cx="100" cy="102" r="38" fill="#fff" stroke="#dbe9f5" stroke-width="3"/>
-              <circle cx="100" cy="66" r="27" fill="#fff" stroke="#dbe9f5" stroke-width="3"/>
-              <circle cx="91" cy="61" r="3.4" fill="#2b2320"/><circle cx="109" cy="61" r="3.4" fill="#2b2320"/>
-              <path d="M100 66 L126 71 L100 75z" fill="#f2762e"/>
-              <circle cx="90" cy="72" r="2.4" fill="#2b2320"/><circle cx="97" cy="76" r="2.4" fill="#2b2320"/><circle cx="105" cy="76" r="2.4" fill="#2b2320"/><circle cx="112" cy="72" r="2.4" fill="#2b2320"/>
-              <ellipse cx="82" cy="70" rx="5" ry="3.4" fill="#ffb59e" opacity=".8"/><ellipse cx="118" cy="70" rx="5" ry="3.4" fill="#ffb59e" opacity=".8"/>
-              <path d="M72 46 q28 -16 56 0 l0 -6 q-28 -15 -56 0z" fill="#c8102e"/>
-              <circle cx="130" cy="38" r="8" fill="#fff"/>
-              <rect x="70" y="42" width="60" height="11" rx="5.5" fill="#c8102e"/>
-              <path d="M66 92 q34 14 68 0 l0 13 q-34 13 -68 0z" fill="#c8102e"/>
-              <path d="M128 100 l10 26 -13 3 -4 -25z" fill="#a4133c"/>
-              <circle cx="100" cy="118" r="4" fill="#2b2320"/><circle cx="100" cy="136" r="4" fill="#2b2320"/>
-              <circle cx="100" cy="160" r="4.4" fill="#2b2320"/><circle cx="100" cy="182" r="4.4" fill="#2b2320"/>
+            <div class="ch"><svg viewBox="0 0 220 240" role="img" aria-label="Người tuyết">
+              <defs><pattern id="plaid" width="16" height="16" patternUnits="userSpaceOnUse">
+                <rect width="16" height="16" fill="#c8102e"/>
+                <rect width="16" height="7" fill="#8f0a1d" opacity=".55"/>
+                <rect width="7" height="16" fill="#8f0a1d" opacity=".55"/>
+                <rect width="16" height="2" y="7" fill="#ffd9d9" opacity=".45"/>
+                <rect width="2" height="16" x="7" fill="#ffd9d9" opacity=".45"/>
+              </pattern></defs>
+              <ellipse cx="110" cy="233" rx="82" ry="7" fill="#fff" opacity=".85"/>
+              <path d="M74 118 L36 94 M36 94 l-9 -11 M36 94 l-13 -3" stroke="#7a4a21" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <path d="M146 112 L186 82 M186 82 l1 -14 M186 82 l13 -7" stroke="#7a4a21" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <ellipse cx="110" cy="184" rx="62" ry="50" fill="#fff" stroke="#dbe9f5" stroke-width="3"/>
+              <circle cx="110" cy="114" r="42" fill="#fff" stroke="#dbe9f5" stroke-width="3"/>
+              <circle cx="110" cy="60" r="30" fill="#fff" stroke="#dbe9f5" stroke-width="3"/>
+              <circle cx="100" cy="55" r="3.4" fill="#2b2320"/><circle cx="120" cy="55" r="3.4" fill="#2b2320"/>
+              <path d="M110 61 L140 67 L110 70Z" fill="#f2762e"/>
+              <path d="M97 68 Q110 79 123 68" stroke="#2b2320" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <ellipse cx="90" cy="66" rx="5.5" ry="3.6" fill="#ffb59e" opacity=".85"/><ellipse cx="130" cy="66" rx="5.5" ry="3.6" fill="#ffb59e" opacity=".85"/>
+              <path d="M82 42 C84 16 118 8 136 18 C152 26 156 38 150 48 C128 36 104 34 82 42Z" fill="url(#plaid)"/>
+              <circle cx="152" cy="46" r="8.5" fill="#fff"/>
+              <rect x="78" y="38" width="66" height="13" rx="6.5" fill="#fff"/>
+              <path d="M72 86 Q110 101 148 86 L148 102 Q110 117 72 102Z" fill="url(#plaid)"/>
+              <path d="M130 98 L146 98 L149 138 L133 138Z" fill="url(#plaid)"/>
+              <path d="M136 138 l0 7 M141 138 l0 7 M146 138 l0 7" stroke="#c8102e" stroke-width="2.6"/>
+              <circle cx="110" cy="112" r="5" fill="#2d9d5f"/>
+              <circle cx="110" cy="132" r="5" fill="#7b5ea7"/>
+              <circle cx="110" cy="166" r="5.5" fill="#f2762e"/>
+              <circle cx="110" cy="188" r="5.5" fill="#2b2320"/>
             </svg></div>
           </div>
         </div>
