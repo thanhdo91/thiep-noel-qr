@@ -130,6 +130,42 @@
         padding:13px 26px;border-radius:999px;animation:pulse 1.6s ease-in-out infinite;backdrop-filter:blur(3px)}
       @keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,200,87,.5)}50%{transform:scale(1.06);box-shadow:0 0 0 14px rgba(255,200,87,0)}}
 
+      /* Step 1 — book-style card */
+      .book-wrap{display:flex;flex-direction:column;align-items:center;width:100%}
+      .book{position:relative;width:min(86vw,360px);aspect-ratio:3/4.3;perspective:1400px;margin-top:22px}
+      .page{
+        position:absolute;inset:0;border-radius:10px 18px 18px 10px;padding:24px 20px 20px 28px;overflow-y:auto;scrollbar-width:none;
+        background:linear-gradient(165deg,#b30f27,#8f0f22 60%,#7a0c1d);
+        box-shadow:inset 0 0 0 2px rgba(255,200,87,.55),inset 16px 0 28px rgba(0,0,0,.4),0 24px 50px rgba(0,0,0,.4);
+      }
+      .page-head{font-family:"Dancing Script",cursive;font-size:22px;color:var(--gold);text-align:center}
+      .page .greet{font-family:"Dancing Script",cursive;font-size:25px;color:#ffe9a8;margin:10px 0 2px}
+      .page .letter-body{font-family:"Dancing Script",cursive;font-size:19.5px;line-height:1.75;color:#fff8ec;min-height:0;margin-top:8px}
+      .page::-webkit-scrollbar{display:none}
+      .page .sign{font-size:23px}
+      .cover{
+        position:absolute;inset:0;width:100%;height:100%;padding:0;border:none;background:none;cursor:pointer;z-index:3;
+        transform-origin:left center;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.55,.02,.25,1);
+        -webkit-tap-highlight-color:transparent;min-height:0;
+      }
+      .book.open .cover{transform:rotateY(-104deg)}
+      .cover-face{
+        position:absolute;inset:0;border-radius:10px 18px 18px 10px;overflow:hidden;
+        display:flex;flex-direction:column;align-items:center;
+        backface-visibility:hidden;-webkit-backface-visibility:hidden;
+      }
+      .cover-front{
+        background:linear-gradient(160deg,#c1122e,#8f0f22 65%,#75091a);padding:26px 20px;
+        box-shadow:inset 0 0 0 3px rgba(255,200,87,.85),inset 14px 0 24px rgba(0,0,0,.35);
+      }
+      .cover-back{background:linear-gradient(160deg,#8f0f22,#660714);transform:rotateY(180deg);box-shadow:inset 0 0 0 3px rgba(255,200,87,.45)}
+      .moon2{width:72%;aspect-ratio:1;border-radius:50%;overflow:hidden;margin-top:6px;box-shadow:0 0 0 5px rgba(255,200,87,.9),0 0 44px rgba(255,220,130,.5)}
+      .moon2 svg{width:100%;height:100%;display:block}
+      .cover-title{font-family:"Great Vibes",cursive;font-size:clamp(38px,10.5vw,50px);line-height:1.15;color:#fff;margin-top:20px;text-shadow:0 3px 0 rgba(95,10,22,.85);text-align:center}
+      .cover-to{font-family:"Dancing Script",cursive;font-size:clamp(19px,5.4vw,24px);color:#ffe9a8;margin-top:6px;text-align:center;padding:0 6px}
+      .book-wrap .tap-hint{margin-top:24px}
+      .book-wrap .btn{margin-top:14px}
+
       /* Step 2 — letter */
       .letter{
         width:min(100%,480px);margin-top:22px;border-radius:20px;padding:30px 24px 26px;position:relative;
@@ -157,7 +193,8 @@
       .phrase{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform;transform-style:preserve-3d}
       .phrase span{display:inline-block;font-family:"Dancing Script",cursive;font-weight:700;color:#fff;text-shadow:0 2px 10px rgba(95,10,22,.65),0 0 22px rgba(255,255,255,.25)}
       .finale-chars{position:absolute;left:0;right:0;bottom:2.5%;display:flex;justify-content:space-between;align-items:flex-end;padding:0 4vw;pointer-events:none;z-index:5}
-      .finale-chars .ch{font-size:clamp(84px,24vw,150px);line-height:1;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));animation:bob 3.2s ease-in-out infinite}
+      .finale-chars .ch{width:clamp(112px,31vw,178px);line-height:1;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));animation:bob 3.2s ease-in-out infinite}
+      .finale-chars .ch svg{width:100%;height:auto;display:block}
       .finale-chars .ch:last-child{animation-delay:-1.6s}
       @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
       .finale-top{position:relative;z-index:6;width:100%;padding:0 10px}
@@ -245,64 +282,64 @@
 
     <!-- ================= RECIPIENT MODE ================= -->
     <main id="recipientMode">
-      <!-- STEP 1 -->
+      <!-- STEP 1 : book-style card, cover opens to reveal the letter -->
       <section class="step" id="step1">
         <div style="width:100%" id="garlandStep1"></div>
-        <button class="tap-card" id="openCardBtn" type="button" aria-label="Chạm để mở thiệp">
-          <div class="moon-scene" id="moonScene">
-            <div class="card3d">
-              <div class="moon" aria-hidden="true">
-                <svg viewBox="0 0 300 300" role="img" aria-label="Ông già Noel cưỡi xe tuần lộc bay qua mặt trăng">
-                  <defs>
-                    <clipPath id="moonClip"><circle cx="150" cy="150" r="150"/></clipPath>
-                  </defs>
-                  <g clip-path="url(#moonClip)">
-                    <!-- sleigh + santa + reindeer silhouette -->
-                    <g class="sleigh" fill="#7a0c1d">
-                      <g transform="translate(58,86)">
-                        <path d="M6 44 q4 14 26 14 l52 0 q16 0 20 -12 l3 -8 -10 0 q-3 6 -12 6 l-58 0 q-12 0 -15 -8 z"/>
-                        <path d="M20 38 q-2 -20 14 -26 q4 -10 14 -10 q11 0 14 9 q13 3 12 16 l-2 11 z"/>
-                        <circle cx="46" cy="-4" r="8"/>
-                        <path d="M38 -10 q8 -12 18 -6 q-8 2 -10 6 q-6 -2 -8 0z"/>
-                        <path d="M96 30 l34 -8" stroke="#7a0c1d" stroke-width="4" fill="none"/>
-                        <g transform="translate(128,-2)">
-                          <ellipse cx="22" cy="26" rx="24" ry="11"/>
-                          <path d="M40 18 l12 -10 q3 -3 6 0 l-2 6 q6 -4 10 -2 l-8 8 q2 8 -2 12 l-6 -2 q2 -6 -2 -10 l-8 4z"/>
-                          <path d="M6 32 l-5 14 M16 36 l-2 13 M30 36 l3 13 M40 32 l7 12" stroke="#7a0c1d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-                          <path d="M-2 24 q-7 3 -5 10" stroke="#7a0c1d" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <div class="book-wrap">
+          <div class="book" id="book">
+            <div class="page">
+              <div class="page-head">🎁 Merry Christmas</div>
+              <div class="greet" id="letterGreet"></div>
+              <div class="letter-body"><span id="typedText"></span><span class="cursor" id="typeCursor"></span></div>
+              <div class="sign" id="letterSign"></div>
+            </div>
+            <button class="cover" id="openCardBtn" type="button" aria-label="Chạm để mở thiệp">
+              <span class="cover-face cover-front">
+                <span class="moon2" aria-hidden="true">
+                  <svg viewBox="0 0 300 300" role="img" aria-label="Ông già Noel bay qua mặt trăng">
+                    <defs><clipPath id="moonClip2"><circle cx="150" cy="150" r="148"/></clipPath></defs>
+                    <g clip-path="url(#moonClip2)">
+                      <circle cx="150" cy="150" r="148" fill="#fff7e0"/>
+                      <g fill="#f7d774" opacity=".8">
+                        <circle cx="52" cy="52" r="3"/><circle cx="238" cy="44" r="2.4"/><circle cx="262" cy="120" r="2.8"/>
+                        <circle cx="36" cy="140" r="2.2"/><circle cx="96" cy="34" r="2"/><circle cx="196" cy="76" r="2"/>
+                        <path d="M70 96 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4z"/>
+                        <path d="M228 168 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/>
+                      </g>
+                      <g class="sleigh" fill="#8f0f22">
+                        <g transform="translate(52,96) scale(.92)">
+                          <path d="M6 44 q4 14 26 14 l52 0 q16 0 20 -12 l3 -8 -10 0 q-3 6 -12 6 l-58 0 q-12 0 -15 -8 z"/>
+                          <path d="M20 38 q-2 -20 14 -26 q4 -10 14 -10 q11 0 14 9 q13 3 12 16 l-2 11 z"/>
+                          <circle cx="46" cy="-4" r="8"/>
+                          <path d="M38 -10 q8 -12 18 -6 q-8 2 -10 6 q-6 -2 -8 0z"/>
+                          <path d="M96 30 l34 -8" stroke="#8f0f22" stroke-width="4" fill="none"/>
+                          <g transform="translate(128,-2)">
+                            <ellipse cx="22" cy="26" rx="24" ry="11"/>
+                            <path d="M40 18 l12 -10 q3 -3 6 0 l-2 6 q6 -4 10 -2 l-8 8 q2 8 -2 12 l-6 -2 q2 -6 -2 -10 l-8 4z"/>
+                            <path d="M6 32 l-5 14 M16 36 l-2 13 M30 36 l3 13 M40 32 l7 12" stroke="#8f0f22" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                            <path d="M-2 24 q-7 3 -5 10" stroke="#8f0f22" stroke-width="4" fill="none" stroke-linecap="round"/>
+                          </g>
                         </g>
                       </g>
+                      <g fill="#8f0f22">
+                        <path d="M-5 305 L28 218 L44 252 L58 205 L84 258 L96 228 L112 305 Z"/>
+                        <path d="M196 305 L214 232 L232 268 L250 214 L272 262 L286 238 L308 305 Z"/>
+                        <path d="M30 305 L52 246 L74 305 Z" opacity=".85"/>
+                        <path d="M232 305 L254 248 L278 305 Z" opacity=".85"/>
+                        <rect x="0" y="292" width="300" height="10"/>
+                      </g>
                     </g>
-                    <!-- pine forest silhouette -->
-                    <g fill="#7a0c1d">
-                      <path d="M-5 305 L28 218 L44 252 L58 205 L84 258 L96 228 L112 305 Z"/>
-                      <path d="M196 305 L214 232 L232 268 L250 214 L272 262 L286 238 L308 305 Z"/>
-                      <path d="M30 305 L52 246 L74 305 Z" opacity=".85"/>
-                      <path d="M232 305 L254 248 L278 305 Z" opacity=".85"/>
-                      <rect x="0" y="292" width="300" height="10"/>
-                    </g>
-                  </g>
-                </svg>
-              </div>
-              <div class="flap" aria-hidden="true"></div>
-            </div>
+                  </svg>
+                </span>
+                <span class="cover-title">Merry Christmas</span>
+                <span class="cover-to" id="toLine"></span>
+              </span>
+              <span class="cover-face cover-back" aria-hidden="true"></span>
+            </button>
           </div>
-          <div class="big-script">Merry <span class="gold">Christmas</span></div>
-          <div class="to-line" id="toLine"></div>
-          <div class="tap-hint">🎁 Chạm để mở thiệp</div>
-        </button>
-      </section>
-
-      <!-- STEP 2 -->
-      <section class="step" id="step2">
-        <div style="width:100%" id="garlandStep2"></div>
-        <div class="letter">
-          <h2>🎄 Merry Christmas 🎄</h2>
-          <div class="greet" id="letterGreet"></div>
-          <div class="letter-body"><span id="typedText"></span><span class="cursor" id="typeCursor"></span></div>
-          <div class="sign" id="letterSign"></div>
-          <button class="btn btn-gold btn-block" id="skipBtn" type="button">Xem hết thư »</button>
-          <button class="btn btn-gold btn-block" id="finaleBtn" type="button">Có một điều nữa nè ❤️</button>
+          <div class="tap-hint" id="tapHint">🎁 Chạm để mở thiệp</div>
+          <button class="btn btn-gold btn-block" id="skipBtn" type="button" style="max-width:480px">Xem hết thư »</button>
+          <button class="btn btn-gold btn-block" id="finaleBtn" type="button" style="max-width:480px">Có một điều nữa nè ❤️</button>
         </div>
       </section>
 
@@ -317,8 +354,43 @@
           <div class="finale-top" id="garlandStep3"></div>
           <div class="drag-hint">✦ Kéo chuột / vuốt tay để chữ bay ✦</div>
           <div class="finale-chars" aria-hidden="true">
-            <div class="ch">🎅</div>
-            <div class="ch">⛄</div>
+            <div class="ch"><svg viewBox="0 0 200 215" role="img" aria-label="Ông già Noel">
+              <path d="M100 112 c-40 0 -54 28 -56 66 l0 24 112 0 0-24 c-2-38 -16-66 -56-66z" fill="#c8102e"/>
+              <path d="M44 150 q-16 6 -18 26 q14 8 24 -2 q6 -12 -6 -24z" fill="#c8102e"/>
+              <path d="M156 150 q16 6 18 26 q-14 8 -24 -2 q-6 -12 6 -24z" fill="#c8102e"/>
+              <circle cx="27" cy="180" r="10" fill="#ffd9b8"/><circle cx="173" cy="180" r="10" fill="#ffd9b8"/>
+              <rect x="44" y="168" width="112" height="17" fill="#2b2320"/>
+              <rect x="87" y="163" width="26" height="27" rx="5" fill="none" stroke="#ffc857" stroke-width="6"/>
+              <rect x="92" y="112" width="16" height="90" fill="#fff"/>
+              <circle cx="100" cy="80" r="31" fill="#ffd9b8"/>
+              <path d="M69 86 q-6 50 31 60 q37 -10 31 -60 q-8 18 -31 18 q-23 0 -31 -18z" fill="#fff"/>
+              <path d="M100 97 q-17 -9 -26 2 q11 9 26 3 q15 6 26 -3 q-9 -11 -26 -2z" fill="#fff"/>
+              <circle cx="100" cy="93" r="5.5" fill="#f2a18c"/>
+              <circle cx="88" cy="77" r="3.6" fill="#2b2320"/><circle cx="112" cy="77" r="3.6" fill="#2b2320"/>
+              <ellipse cx="80" cy="90" rx="6" ry="4" fill="#ffb59e" opacity=".7"/><ellipse cx="120" cy="90" rx="6" ry="4" fill="#ffb59e" opacity=".7"/>
+              <path d="M66 66 q6 -34 40 -36 q30 -2 40 22 q3 10 -4 14 q-38 -12 -76 0z" fill="#c8102e"/>
+              <circle cx="147" cy="55" r="10" fill="#fff"/>
+              <rect x="64" y="60" width="72" height="15" rx="7.5" fill="#fff"/>
+            </svg></div>
+            <div class="ch"><svg viewBox="0 0 200 215" role="img" aria-label="Người tuyết">
+              <path d="M52 128 L14 96 M148 128 L186 96" stroke="#7a4a21" stroke-width="7" stroke-linecap="round"/>
+              <path d="M14 96 l-8 -12 M14 96 l-14 -4 M186 96 l8 -12 M186 96 l14 -4" stroke="#7a4a21" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="100" cy="168" rx="56" ry="44" fill="#fff"/>
+              <ellipse cx="100" cy="168" rx="56" ry="44" fill="none" stroke="#dbe9f5" stroke-width="3"/>
+              <circle cx="100" cy="102" r="38" fill="#fff" stroke="#dbe9f5" stroke-width="3"/>
+              <circle cx="100" cy="66" r="27" fill="#fff" stroke="#dbe9f5" stroke-width="3"/>
+              <circle cx="91" cy="61" r="3.4" fill="#2b2320"/><circle cx="109" cy="61" r="3.4" fill="#2b2320"/>
+              <path d="M100 66 L126 71 L100 75z" fill="#f2762e"/>
+              <circle cx="90" cy="72" r="2.4" fill="#2b2320"/><circle cx="97" cy="76" r="2.4" fill="#2b2320"/><circle cx="105" cy="76" r="2.4" fill="#2b2320"/><circle cx="112" cy="72" r="2.4" fill="#2b2320"/>
+              <ellipse cx="82" cy="70" rx="5" ry="3.4" fill="#ffb59e" opacity=".8"/><ellipse cx="118" cy="70" rx="5" ry="3.4" fill="#ffb59e" opacity=".8"/>
+              <path d="M72 46 q28 -16 56 0 l0 -6 q-28 -15 -56 0z" fill="#c8102e"/>
+              <circle cx="130" cy="38" r="8" fill="#fff"/>
+              <rect x="70" y="42" width="60" height="11" rx="5.5" fill="#c8102e"/>
+              <path d="M66 92 q34 14 68 0 l0 13 q-34 13 -68 0z" fill="#c8102e"/>
+              <path d="M128 100 l10 26 -13 3 -4 -25z" fill="#a4133c"/>
+              <circle cx="100" cy="118" r="4" fill="#2b2320"/><circle cx="100" cy="136" r="4" fill="#2b2320"/>
+              <circle cx="100" cy="160" r="4.4" fill="#2b2320"/><circle cx="100" cy="182" r="4.4" fill="#2b2320"/>
+            </svg></div>
           </div>
         </div>
       </section>
@@ -390,7 +462,6 @@
       }
       $("garlandCreate").innerHTML = garlandSVG();
       $("garlandStep1").innerHTML = garlandSVG();
-      $("garlandStep2").innerHTML = garlandSVG();
       $("garlandStep3").innerHTML = garlandSVG();
 
       /* ================= Snow ================= */
@@ -527,7 +598,7 @@
       /* ================= Recipient experience ================= */
       var typing = { timer: null, full: "", idx: 0, done: false };
       function showStep(n){
-        [1,2,3].forEach(function(i){ $("step"+i).classList.toggle("active", i === n); });
+        [1,3].forEach(function(i){ $("step"+i).classList.toggle("active", i === n); });
         window.scrollTo(0,0);
         snow.heavy = (n === 3);
       }
@@ -545,10 +616,11 @@
         showStep(1);
 
         $("openCardBtn").onclick = function(){
-          if ($("moonScene").classList.contains("opening")) return;
+          if ($("book").classList.contains("open")) return;
           startMusic();
-          $("moonScene").classList.add("opening");
-          setTimeout(function(){ showStep(2); startTyping(); }, 950);
+          $("book").classList.add("open");
+          $("tapHint").style.display = "none";
+          setTimeout(startTyping, 550);
         };
         $("finaleBtn").onclick = function(){ startMusic(); showStep(3); };
         $("skipBtn").onclick = finishTyping;
@@ -618,6 +690,31 @@
             swaySpeed: .5 + Math.random()*.9
           });
         }
+        /* falling snowflakes + floating mini icons, like the original */
+        var extras = [];
+        for (var f=0; f<14; f++) extras.push({ t: "❄", s: 11 + Math.random()*13, sp: .45 });
+        ["🎁","⛄","🎄","🔔","🎁","⛄"].forEach(function(ic){ extras.push({ t: ic, s: 19 + Math.random()*12, sp: .8 }); });
+        extras.forEach(function(ex){
+          var outer = document.createElement("div");
+          outer.className = "phrase";
+          outer.style.opacity = (0.55 + Math.random()*0.4).toFixed(2);
+          var span = document.createElement("span");
+          span.textContent = ex.t;
+          span.style.fontSize = ex.s.toFixed(0) + "px";
+          span.style.fontFamily = "inherit";
+          span.style.transform = "translateZ(" + (-60 + Math.random()*160).toFixed(0) + "px)";
+          outer.appendChild(span);
+          field.appendChild(outer);
+          finale.items.push({
+            el: outer,
+            x: Math.random() * finale.W * 0.94,
+            y: Math.random() * finale.H,
+            vx: 0, vy: 0, spin: 0, extraRot: 0,
+            speed: (finale.reduced ? 9 : (26 + Math.random()*40)) * ex.sp,
+            swayPhase: Math.random()*Math.PI*2,
+            swaySpeed: .5 + Math.random()*.9
+          });
+        });
         if (!stage._flyBound){
           stage._flyBound = true;
           function pos(e){
@@ -649,7 +746,7 @@
           (function tiltLoop(){
             tilt.cx += (tilt.tx - tilt.cx) * .06;
             tilt.cy += (tilt.ty - tilt.cy) * .06;
-            $("phraseField").style.transform = "rotateY(" + (tilt.cx*15).toFixed(2) + "deg) rotateX(" + (-tilt.cy*13).toFixed(2) + "deg)";
+            $("phraseField").style.transform = "rotateY(" + (tilt.cx*21).toFixed(2) + "deg) rotateX(" + (-tilt.cy*17).toFixed(2) + "deg)";
             tilt.raf = requestAnimationFrame(tiltLoop);
           })();
         }
@@ -707,7 +804,8 @@
         $("recipientMode").classList.remove("on");
         $("createMode").style.display = "";
         $("closePreview").classList.remove("show");
-        $("moonScene").classList.remove("opening");
+        $("book").classList.remove("open");
+        $("tapHint").style.display = "";
         snow.heavy = false;
         clearInterval(typing.timer);
         window.scrollTo(0,0);
